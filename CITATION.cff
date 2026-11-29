@@ -3,7 +3,7 @@ title: DriftCache
 message: "If you use this software, cite it using the metadata below."
 type: software
 authors:
-  - given-names: Sayed Arman
+  - name: Sayed Arman
     orcid: https://orcid.org/0009-0002-8352-643X
     affiliation: "Independent Researcher"
 repository-code: https://github.com/notsayedarman/driftcache
