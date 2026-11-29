@@ -1,0 +1,12 @@
+====================================================================================================
+SCALE TEST (T=30k, N=1000, M=100, C=100, G=200)   (T=30000, 6 seed(s))
+====================================================================================================
+policy                                    reward  restores  pmiss/1k  alarms    wall_s
+TTL ghost tier [L0]                 7660.4 ±490.0       0.0       148     0.0      0.45
+SIEVE [NSDI'24]                     7268.0 ±594.7       0.0       611     0.0      0.20
+S3-FIFO [SOSP'23]                   6739.9 ±554.8       0.0       677     0.0      0.27
+DriftCache -detector (static ensemble)    8213.5 ±590.1     247.5       138     0.0      4.42
+DriftCache (this file)              8555.7 ±546.9      75.0       146    21.3     12.21
+Oracle: clairvoyant                 8932.7 ±488.1       0.0       141     0.0      0.94
+  drift alarm: mean detection delay 7 steps (median 3), missed 5/94 shifts, false alarms 6.5/run
+[scale done in 111s]

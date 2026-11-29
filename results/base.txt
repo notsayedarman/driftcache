@@ -1,0 +1,29 @@
+====================================================================================================
+BASE WORLD: driftcache vs all baselines   (T=15000, 12 seed(s))
+====================================================================================================
+policy                                    reward  restores  pmiss/1k  alarms    wall_s
+Keep-All free [ref]                 9151.4 ±215.9       0.0         0     0.0      0.02
+Random evict (ER)                   2058.3 ±281.9       0.0      1379     0.0      0.11
+LFU                                 5069.6 ±314.3       0.0       686     0.0      0.15
+LRU                                 4071.6 ±312.9       0.0       916     0.0      0.12
+LeCaR-lite                          4361.7 ±295.5       0.0       850     0.0      0.28
+TTL ghost tier [L0]                 6045.2 ±255.3       0.0        87     0.0      0.13
+SIEVE [NSDI'24]                     5750.8 ±288.1       0.0       530     0.0      0.06
+S3-FIFO [SOSP'23]                   5391.2 ±289.2       0.0       614     0.0      0.08
+DriftCache -detector (static ensemble)    6505.7 ±217.9      70.9        84     0.0      0.98
+DriftCache (this file)              6709.7 ±228.1      31.0        86    15.8      5.28
+Oracle: true mixture                6855.5 ±231.4       0.0        63     0.0      0.24
+Oracle: clairvoyant                 6789.3 ±228.7       0.0        71     0.0      0.25
+  drift alarm: mean detection delay 5 steps (median 2), missed 5/107 shifts, false alarms 7.2/run
+
+-- bars (base world) --
+  vs er       diff= +4651.3  d=+28.48  p_holm=1.55e-02  sig
+  vs lfu      diff= +1640.1  d=+3.97  p_holm=1.55e-02  sig
+  vs lru      diff= +2638.0  d=+12.66  p_holm=1.55e-02  sig
+  vs lecar    diff= +2347.9  d=+13.71  p_holm=1.55e-02  sig
+  vs ttl      diff=  +664.5  d=+7.36  p_holm=1.55e-02  sig
+  vs sieve    diff=  +958.9  d=+6.36  p_holm=1.55e-02  sig
+  vs s3fifo   diff= +1318.4  d=+9.91  p_holm=1.55e-02  sig
+  C1 driftcache > all fixed (Holm a=.05): PASS
+  C2 oracle-gap capture 82.0% [78.5,86.0%] vs ttl (bar >= 20%): PASS
+[base done in 93s]

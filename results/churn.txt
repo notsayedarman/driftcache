@@ -1,0 +1,23 @@
+====================================================================================================
+EXTREME CHURN: regime shift every ~500 steps   (T=15000, 12 seed(s))
+====================================================================================================
+policy                                    reward  restores  pmiss/1k  alarms    wall_s
+Keep-All free [ref]                 9092.9 ±208.9       0.0         0     0.0      0.03
+Random evict (ER)                   1851.0 ±186.3       0.0      1415     0.0      0.12
+LFU                                 2770.9 ±422.7       0.0      1202     0.0      0.26
+LRU                                 3914.9 ±202.2       0.0       940     0.0      0.13
+LeCaR-lite                          4118.8 ±204.2       0.0       894     0.0      0.32
+TTL ghost tier [L0]                 5859.6 ±198.1       0.0       108     0.0      0.15
+SIEVE [NSDI'24]                     5194.7 ±235.4       0.0       648     0.0      0.07
+S3-FIFO [SOSP'23]                   5003.3 ±208.7       0.0       690     0.0      0.10
+DriftCache -detector (static ensemble)    5761.5 ±225.9      96.8       113     0.0      1.31
+DriftCache (this file)              6295.4 ±205.5      52.8       116    33.9      5.54
+Oracle: true mixture                6691.3 ±198.7       0.0        77     0.0      0.28
+Oracle: clairvoyant                 6464.6 ±203.2       0.0        80     0.0      0.33
+  drift alarm: mean detection delay 19 steps (median 3), missed 35/395 shifts, false alarms 6.1/run
+
+-- bars (churn world) --
+  C4 mean(driftcache - ttl) = +435.8 (bar >= -50): PASS
+  C5 driftcache vs driftcache_static: diff=+533.9 p=2.22e-03 (bar p<.05): PASS
+  C6 oracle-gap capture 52.4% [46.1,58.3%] (bar > 0): PASS
+[churn done in 104s]

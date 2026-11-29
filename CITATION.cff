@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+title: DriftCache
+message: "If you use this software, cite it using the metadata below."
+type: software
+authors:
+  - given-names: Sayed Arman
+    orcid: https://orcid.org/0009-0002-8352-643X
+    affiliation: "Independent Researcher"
+repository-code: https://github.com/notsayedarman/driftcache
+url: https://github.com/notsayedarman/driftcache
+license: Apache-2.0
+version: 0.1.0
+date-released: 2026-12-01
+keywords:
+  - cache
+  - cache eviction
+  - changepoint detection
+  - bayesian online changepoint detection
+  - tiered memory
+abstract: >
+  DriftCache is a value-priced, drift-aware cache eviction policy.
+  It prices active-tier slots by observed demand value instead of
+  recency or frequency heuristics, and re-arbitrates its demand model
+  through Bayesian online changepoint detection.

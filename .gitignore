@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+*.csv
+traces/*
+!traces/README.md
+.vscode/
+.idea/
+*.swp
+.DS_Store

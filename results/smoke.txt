@@ -1,0 +1,12 @@
+====================================================================================================
+SMOKE TEST (sanity, not statistics)   (T=4000, 3 seed(s))
+====================================================================================================
+policy                                    reward  restores  pmiss/1k  alarms    wall_s
+TTL ghost tier [L0]                 1591.0 ±87.3        0.0       104     0.0      0.03
+SIEVE [NSDI'24]                     1485.2 ±255.4       0.0       559     0.0      0.01
+S3-FIFO [SOSP'23]                   1399.1 ±149.8       0.0       638     0.0      0.02
+DriftCache -detector (static ensemble)    1663.6 ±141.2      15.7       104     0.0      0.25
+DriftCache (this file)              1760.3 ±97.8        7.3       103     5.0      1.31
+Oracle: clairvoyant                 1791.3 ±77.4        0.0        88     0.0      0.05
+  drift alarm: mean detection delay 2 steps (median 2), missed 0/9 shifts, false alarms 2.0/run
+[smoke done in 5s]
